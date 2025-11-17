@@ -4,12 +4,17 @@ const cors = require("cors");
 
 const app = express();
 
+app.use(
+  cors({
+    origin: "https://collegetest.vercel.app",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+    credentials: true,
+  })
+);
 
-app.use(cors({
-  origin: "https://collegetest.vercel.app/",
-  methods: "GET,POST,PUT,DELETE",
-  credentials: true
-}));
+app.options("*", cors()); 
+
 
 app.use(express.json());
 
